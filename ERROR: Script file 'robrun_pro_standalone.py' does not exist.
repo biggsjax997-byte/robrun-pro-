@@ -1,0 +1,7 @@
+
+      - name: Build EXE
+        shell: pwsh
+        run: |
+          $script = Get-ChildItem -Path . -Recurse -File -Filter robrun_pro_standalone.py | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $script) { throw "Python application file was not found. Upload robrun_pro_standalone.py first." }
+          pyinstaller --noconfirm --clean --onefile --windowed --name RobRunProStandalone "$script"
